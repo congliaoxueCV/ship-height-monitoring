@@ -9,7 +9,7 @@
 main{width:min(96vw,1280px,calc((100svh - 128px)*1.7778));min-width:min(96vw,720px);margin:2vh auto 0}
 #stage{background:white;display:flex;flex-direction:column;justify-content:center}
 canvas{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-touch-callout:none}
-nav,.transport,button,footer{display:flex;align-items:center}
+nav,.transport,button{display:flex;align-items:center}
 nav{justify-content:center;gap:8px;flex-shrink:0}
 button,input{cursor:pointer;accent-color:#234c69}
 button{color:inherit;font:inherit;background:transparent;justify-content:center;border:none;padding:.38em 1em;white-space:nowrap}
@@ -19,16 +19,16 @@ input{flex:1;min-width:30px;margin:0}
 output{white-space:nowrap;font-size:16px}
 #toggle{width:5.5em;color:#fff;background:#234c69;gap:7px;border-radius:3px}
 #full{padding:5px}
-footer{border-top:1px solid #c6d3d9;margin:6px 3.1% 0;padding-top:10px;font-size:15px;color:#51616d;justify-content:space-between}
-details{margin:8px 3.1%;font-size:15px;color:#344452}summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid #c6d3d9;margin:6px 3.1% 0;padding:9px 0 12px;font-size:15px;color:#344452;text-align:center;text-wrap:balance}
+footer p{margin:0}footer p+p{margin-top:4px}footer .usage{color:#263d4f}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid #a3693c;outline-offset:3px}
 #stage:fullscreen{width:100%;height:100%;padding:0 1vw}#stage:fullscreen canvas{height:min(calc(100vh - 100px),55.12vw)}
-@media(max-width:760px){main{margin:0 auto;width:100%;min-width:0}body{font-size:15px}nav{gap:0;justify-content:space-evenly}nav button{padding:9px .3em}.transport{gap:9px}output{font-size:14px}footer{display:block;font-size:14px}details{font-size:14px}}
-@media(orientation:landscape) and (max-height:550px){main{width:min(96vw,calc((100svh - 73px)*1.7778));min-width:0}nav{gap:0}.transport{padding:4px 0;font-size:13px}nav button{padding:.3em .65em;font-size:13px}footer,details{font-size:12px}#stage:fullscreen canvas{height:calc(100vh - 78px)}}
+@media(max-width:760px){main{margin:0 auto;width:100%;min-width:0}body{font-size:15px}nav{gap:0;justify-content:space-evenly}nav button{padding:9px .3em}.transport{gap:9px}output{font-size:14px}footer{font-size:14px}}
+@media(orientation:landscape) and (max-height:550px){main{width:min(96vw,calc((100svh - 73px)*1.7778));min-width:0}nav{gap:0}.transport{padding:4px 0;font-size:13px}nav button{padding:.3em .65em;font-size:13px}footer{font-size:12px}#stage:fullscreen canvas{height:calc(100vh - 78px)}}
 .mobile-note{display:none}
 @media(max-width:600px) and (orientation:portrait){
-.mobile-note{display:block;color:#344452;font-size:14px;margin:8px 3%}
+.mobile-note{display:block}footer p+p{margin-top:7px}
 #stage:not(:fullscreen) .transport{position:sticky;bottom:0;background:white;z-index:2;margin:0;padding:8px 3%}
 #stage:not(:fullscreen) nav{order:-1;border-bottom:1px solid #dfe3e6}
 #stage:not(:fullscreen) canvas{max-height:none;min-height:0}
@@ -45,12 +45,11 @@ details{margin:8px 3.1%;font-size:15px;color:#344452}summary{cursor:pointer;text
 </div>
 <nav aria-label="Jump to a vessel passage"></nav>
 </div>
-<p class="mobile-note">Heights use assumed ranges. Markers are interpolated between observations. Clearance is illustrative.</p>
-<footer>Research preview &nbsp;·&nbsp; For viewing only. Please do not redistribute.</footer>
-<details><summary>Measurement notes</summary>
-<p>Each passage uses paired telephoto views. The red marker indicates the candidate highest point and the cyan marker the local waterline. The image heights are rectified. Measurements are sampled every 30 source frames. The last observation in each case is held for one second.</p>
-<p>The estimated air draft is a cumulative median at assumed ranges. At four of 64 samples, only one view contains the full tip window. Of 55 pairs assessed separately for stereo ranging, 19 met the geometric criteria and seven also met the distance criterion. Nine additional pairings await review.</p>
-<p>The reference clearance uses a soffit elevation of 32.27 m and a proxy water level of 3.68 m. The gap is relative to that reference. Independent vessel heights and passage-time clearances are unavailable.</p></details>
+<footer>
+<p>Red marks the vessel’s estimated highest point. Cyan marks the waterline.</p>
+<p class="mobile-note">Heights use assumed distances. Markers are interpolated between samples. Clearance is illustrative.</p>
+<p class="usage">For research viewing only. <strong>Commercial use and redistribution are prohibited.</strong></p>
+</footer>
 <p id="error" hidden>This browser could not play the video. Try a current browser with H.264 playback.</p>
 <noscript>JavaScript is required for playback.</noscript>
 </main><script>
